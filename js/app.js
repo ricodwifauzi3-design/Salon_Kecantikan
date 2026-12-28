@@ -7,6 +7,7 @@ const state = {
   clientIndex: 0,
   tab: "spa",
   showBefore: false,
+  baMode: 0, // 0: normal, 1: split before/after, 2: full before
   initial: null,
   current: null,
   get client() { return CLIENTS[this.clientIndex]; }
@@ -18,6 +19,8 @@ const els = {
   clientBadge: document.getElementById("clientBadge"),
   scoreBadge: document.getElementById("scoreBadge"),
   avatarSvg: document.getElementById("avatarSvg"),
+  avatarBeforeSvg: document.getElementById("avatarBeforeSvg"),
+  splitDivider: document.getElementById("splitDivider"),
   fxLayer: document.getElementById("fxLayer"),
   beforeTag: document.getElementById("beforeTag"),
   stationTabs: document.getElementById("stationTabs"),
@@ -54,13 +57,41 @@ function computeScore() {
   return Math.min(100, score);
 }
 
+function syncBeforeAfterView() {
+  const mode = state.baMode;
+  if (mode === 0) {
+    state.showBefore = false;
+    els.avatarSvg.classList.remove("hidden");
+    els.avatarBeforeSvg.classList.add("hidden");
+    els.splitDivider.classList.add("hidden");
+    els.beforeTag.classList.add("hidden");
+    renderAvatar(els.avatarSvg, state, false);
+  } else if (mode === 1) {
+    state.showBefore = false;
+    els.avatarSvg.classList.remove("hidden");
+    els.avatarBeforeSvg.classList.remove("hidden");
+    els.splitDivider.classList.remove("hidden");
+    els.beforeTag.textContent = "BEFORE | AFTER";
+    els.beforeTag.classList.remove("hidden");
+    renderAvatar(els.avatarSvg, state, false);
+    renderAvatar(els.avatarBeforeSvg, state, true);
+  } else {
+    state.showBefore = true;
+    els.avatarSvg.classList.remove("hidden");
+    els.avatarBeforeSvg.classList.add("hidden");
+    els.splitDivider.classList.add("hidden");
+    els.beforeTag.textContent = "BEFORE (Awal Datang)";
+    els.beforeTag.classList.remove("hidden");
+    renderAvatar(els.avatarSvg, state, true);
+  }
+}
+
 function loadClient(index) {
   state.clientIndex = index;
   const c = state.client;
   state.initial = { spaStep: "none", glow: 0, hairStyle: "none", hairColor: "#231916", makeup: "bare", dress: "tee", accessory: "none" };
   state.current = { ...state.initial };
-  state.showBefore = false;
-  els.beforeTag.classList.add("hidden");
+  state.baMode = 0;
   els.clientSubtitle.textContent = `${c.name} — Request: ${c.occasion}`;
   els.clientBadge.textContent = `Klien #${index + 1}: ${c.name}`;
   renderAll();
@@ -107,13 +138,14 @@ function renderStation() {
 }
 
 function renderAll() {
-  renderAvatar(els.avatarSvg, state, state.showBefore);
+  syncBeforeAfterView();
   els.scoreBadge.textContent = `Skor: ${computeScore()}`;
   renderStation();
 }
 
 function saveSnapshotPng() {
-  const xml = new XMLSerializer().serializeToString(els.avatarSvg);
+  const sourceSvg = state.showBefore ? els.avatarBeforeSvg : els.avatarSvg;
+  const xml = new XMLSerializer().serializeToString(sourceSvg);
   const svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
   const url = URL.createObjectURL(svgBlob);
   const img = new Image();
@@ -121,7 +153,7 @@ function saveSnapshotPng() {
     const canvas = document.createElement("canvas");
     canvas.width = 840; canvas.height = 1120;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#241538";
+    ctx.fillStyle = "#ffe4f3";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
     URL.revokeObjectURL(url);
@@ -151,9 +183,8 @@ els.stationTabs.addEventListener("click", (e) => {
 });
 
 document.getElementById("beforeAfterBtn").addEventListener("click", () => {
-  state.showBefore = !state.showBefore;
-  els.beforeTag.classList.toggle("hidden", !state.showBefore);
-  renderAvatar(els.avatarSvg, state, state.showBefore);
+  state.baMode = (state.baMode + 1) % 3;
+  syncBeforeAfterView();
 });
 document.getElementById("soundBtn").addEventListener("click", (e) => {
   const on = audio.toggle();
