@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowUp Salon Studio</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✨</span>
+      <div>
+        <h1>GlowUp Salon Studio</h1>
+        <p id="clientSubtitle">Klien datang — siap disulap!</p>
+      </div>
+    </div>
+    <div class="actions">
+      <select id="clientSelect" aria-label="Pilih Klien"></select>
+      <button id="beforeAfterBtn" type="button" class="btn ghost">Before / After</button>
+      <button id="soundBtn" type="button" class="btn ghost">🔊 SFX</button>
+      <button id="finishBtn" type="button" class="btn primary">Selesai & Nilai</button>
+    </div>
+  </header>
 
+  <main class="layout">
+    <section class="stage-panel">
+      <div class="stage-card">
+        <div class="stage-meta">
+          <span id="clientBadge">Klien #1</span>
+          <span id="scoreBadge">Skor: 0</span>
+        </div>
+        <div class="canvas-wrap" id="stageWrap">
+          <svg id="avatarSvg" viewBox="0 0 420 560" aria-label="Karakter Klien Salon"></svg>
+          <div id="fxLayer" class="fx-layer"></div>
+          <div id="beforeTag" class="before-tag hidden">BEFORE (Awal Datang)</div>
+        </div>
+        <div class="stage-footer">
+          <button id="snapBtn" type="button" class="btn ghost">📸 Simpan Foto PNG</button>
+          <button id="resetBtn" type="button" class="btn ghost">↺ Reset Klien</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <nav class="tabs" id="stationTabs">
+        <button data-tab="spa" class="tab active" type="button">🧴 Spa & Kulit</button>
+        <button data-tab="hair" class="tab" type="button">💇‍♀️ Rambut</button>
+        <button data-tab="makeup" class="tab" type="button">💄 Makeup</button>
+        <button data-tab="wardrobe" class="tab" type="button">👗 Dress & Aksesori</button>
+      </nav>
+      <div id="stationContent" class="station-content"></div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="resultTitle">Hasil Makeover!</h2>
+      <p id="resultScore" class="big-score">95 / 100</p>
+      <p id="resultNotes"></p>
+      <div class="modal-actions">
+        <button id="nextClientBtn" type="button" class="btn primary">Klien Berikutnya →</button>
+        <button id="closeModalBtn" type="button" class="btn ghost">Edit Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
