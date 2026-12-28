@@ -1,1 +1,83 @@
+:root {
+  --bg: #120d1d;
+  --panel: #1d152c;
+  --card: #281d3d;
+  --text: #fdf7ff;
+  --muted: #c7b8d8;
+  --accent: #ff6fb5;
+  --accent-2: #ffd166;
+  --border: rgba(255, 255, 255, 0.12);
+}
 
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: radial-gradient(circle at top, #2a1842, var(--bg) 65%); color: var(--text); min-height: 100dvh; }
+
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+  padding: 14px 20px; border-bottom: 1px solid var(--border); background: rgba(18, 13, 29, 0.85); backdrop-filter: blur(10px);
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo { font-size: 28px; }
+.brand h1 { font-size: 18px; }
+.brand p { font-size: 12px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+select, .btn {
+  border-radius: 10px; border: 1px solid var(--border); padding: 9px 13px;
+  font-weight: 700; font-size: 13px; cursor: pointer; background: var(--card); color: var(--text);
+}
+.btn.primary { background: linear-gradient(135deg, #ff5ca8, #ff8e53); border: none; color: #fff; }
+.btn.ghost { background: rgba(255, 255, 255, 0.06); }
+.btn:hover { filter: brightness(1.08); }
+
+.layout {
+  max-width: 1180px; margin: 0 auto; padding: 18px;
+  display: grid; grid-template-columns: minmax(300px, 440px) 1fr; gap: 18px;
+}
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+.stage-card, .controls-panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 14px;
+}
+.stage-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+.canvas-wrap {
+  position: relative; border-radius: 14px; overflow: hidden;
+  background: linear-gradient(180deg, #3b2454 0%, #1b1329 100%); border: 1px solid var(--border);
+}
+#avatarSvg { width: 100%; height: auto; display: block; }
+.fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sparkle {
+  position: absolute; font-size: 18px; animation: popFade 0.85s ease-out forwards;
+}
+@keyframes popFade {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -120%) scale(1.35); opacity: 0; }
+}
+.before-tag {
+  position: absolute; top: 10px; left: 10px; background: rgba(0, 0, 0, 0.72);
+  color: var(--accent-2); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+}
+.stage-footer { display: flex; gap: 8px; margin-top: 10px; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab {
+  padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--card); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.tab.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+.group-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 12px 0 8px; font-weight: 800; }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; }
+.opt-btn {
+  display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+}
+.opt-btn.selected { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); background: #362554; }
+.swatch { width: 18px; height: 18px; border-radius: 50%; flex: 0 0 18px; border: 1px solid rgba(255,255,255,0.4); }
+
+.hidden { display: none !important; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+.modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; max-width: 420px; width: 100%; text-align: center; }
+.big-score { font-size: 44px; font-weight: 900; color: var(--accent-2); margin: 10px 0; }
+.modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
